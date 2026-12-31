@@ -1,0 +1,3 @@
+[functions.cloudinary-upload]
+verify_jwt = true
+entrypoint = "./functions/cloudinary-upload/index.ts"

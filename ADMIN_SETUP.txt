@@ -1,0 +1,38 @@
+ADMIN PASSWORD RESET INSTRUCTIONS
+===================================
+
+Your admin account exists but the password needs to be reset.
+
+Email: admin@kreedanika.com
+User ID: a768f076-9dcf-4816-adae-84ac46d32cc0
+
+OPTION 1: Use the Password Reset Script (Recommended)
+-------------------------------------------------------
+1. Get your Supabase Service Role Key:
+   - Go to: https://supabase.com/dashboard/project/ovhvnkoulztnsnxbmsnz/settings/api
+   - Copy the "service_role" key (keep this secret!)
+
+2. Run the reset script:
+   node reset-admin-password.mjs YOUR_SERVICE_ROLE_KEY
+
+3. The password will be set to: 4RfVman4213$
+
+
+OPTION 2: Use Supabase Dashboard
+---------------------------------
+1. Go to: https://supabase.com/dashboard/project/ovhvnkoulztnsnxbmsnz/auth/users
+2. Find the user: admin@kreedanika.com
+3. Click on the user
+4. Click "Reset Password" or "Send Magic Link"
+5. Use the link to set your new password
+
+
+OPTION 3: Create a New Admin User
+----------------------------------
+1. Sign up at your website normally with a new email
+2. Note the new user ID from the auth.users table
+3. Run this SQL in Supabase SQL Editor:
+   
+   INSERT INTO admin_users (id, email, role)
+   VALUES ('new-user-id-here', 'your-email@example.com', 'super_admin');
+
